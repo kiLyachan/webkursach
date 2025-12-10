@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - PCBuild</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        /* Принудительная тёмная тема */
+        body, html { background-color: #0a0e27 !important; color: #e0e0e0 !important; }
+        main { background-color: transparent !important; }
+        .feature-card { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="products.html">Комплектующие</a></li>
+                    <li><a href="builds.html">Сборки</a></li>
+                    <li><a href="admin.html" class="active">Админ-панель</a></li>
+                    <li id="user-menu" class="dropdown">
+                        <a href="profile.html" class="dropdown-toggle">
+                            <span id="nav-avatar" class="nav-avatar" style="display: none;"></span>
+                            Мой профиль
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="profile.html">Профиль</a></li>
+                            <li><a href="cart.html">Корзина</a></li>
+                            <li><a href="#" id="logout-btn">Выход</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="text-center mt-2">Админ-панель</h1>
+            
+            <!-- Статистика + низкие остатки -->
+            <div class="stats-layout">
+                <div class="form-container stats-main-block">
+                    <h2 class="text-center" style="margin-bottom: 1rem;">Общая статистика</h2>
+                    <div id="dashboard-stats" class="stats-grid-centered"></div>
+                </div>
+                <div class="feature-card low-stock-panel">
+                    <h3 style="margin: 0 0 0.75rem 0; font-size: 1.2rem;">Низкие остатки</h3>
+                    <p style="margin-bottom: 1rem; color: #b0b0b0; font-size: 0.9rem;">
+                        Товары, которые скоро закончатся
+                    </p>
+                    <div id="low-stock-list" class="low-stock-list"></div>
+                </div>
+            </div>
+
+            <!-- Диаграммы -->
+            <div class="features-grid" style="margin: 1.5rem 0; gap: 1rem;">
+                <div class="feature-card chart-card">
+                    <h3>Продажи по дням</h3>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+                <div class="feature-card chart-card">
+                    <h3>Статусы заказов</h3>
+                    <div class="chart-container">
+                        <canvas id="ordersStatusChart"></canvas>
+                    </div>
+                </div>
+                <div class="feature-card chart-card">
+                    <h3>Популярные категории</h3>
+                    <div class="chart-container">
+                        <canvas id="categoriesChart"></canvas>
+                    </div>
+                </div>
+                <div class="feature-card chart-card">
+                    <h3>Выручка по месяцам</h3>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Быстрые действия -->
+            <div class="features-grid" style="margin: 1.5rem 0;">
+                <div class="feature-card">
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Управление комплектующими</h3>
+                    <p style="margin: 0 0 1rem 0; font-size: 0.9rem;">Добавление, редактирование и удаление комплектующих</p>
+                    <a href="admin-products.html" class="btn btn-primary" style="width: 100%;">Управление товарами</a>
+                </div>
+                <div class="feature-card">
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Готовые сборки</h3>
+                    <p style="margin: 0 0 1rem 0; font-size: 0.9rem;">Создание и редактирование готовых конфигураций ПК</p>
+                    <a href="admin-builds.html" class="btn btn-primary" style="width: 100%;">Управление сборками</a>
+                </div>
+                <div class="feature-card">
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Управление заказами</h3>
+                    <p style="margin: 0 0 1rem 0; font-size: 0.9rem;">Просмотр и изменение статусов заказов</p>
+                    <a href="admin-orders.html" class="btn btn-primary" style="width: 100%;">Управление заказами</a>
+                </div>
+                <div class="feature-card">
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">Пользователи</h3>
+                    <p style="margin: 0 0 1rem 0; font-size: 0.9rem;">Список пользователей и редактирование профилей</p>
+                    <a href="admin-users.html" class="btn btn-primary" style="width: 100%;">Управление пользователями</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
+

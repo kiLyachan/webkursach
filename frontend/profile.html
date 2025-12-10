@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - PCBuild</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        /* Принудительная тёмная тема */
+        body, html { background-color: #0a0e27 !important; color: #e0e0e0 !important; }
+        main { background-color: transparent !important; }
+        .form-container { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="products.html">Комплектующие</a></li>
+                    <li><a href="builds.html">Сборки</a></li>
+                    <li id="auth-menu">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+                    <li id="admin-menu" style="display: none;">
+                        <a href="admin.html">Админ-панель</a>
+                    </li>
+                    <li id="user-menu" class="dropdown">
+                        <a href="profile.html" class="dropdown-toggle active">
+                            <span id="nav-avatar" class="nav-avatar" style="display: none;"></span>
+                            Мой профиль
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="profile.html">Профиль</a></li>
+                            <li><a href="cart.html">Корзина</a></li>
+                            <li><a href="#" id="logout-btn">Выход</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="text-center mt-2">Мой профиль</h1>
+            
+            <div class="form-container">
+                <div class="profile-avatar-section">
+                    <div class="avatar-container">
+                        <img id="avatar-img" src="" alt="Аватар" class="profile-avatar">
+                        <label for="avatar-input" class="avatar-edit-btn">
+                            <span>✎</span>
+                        </label>
+                        <input type="text" id="avatar-input" placeholder="URL изображения" style="display: none;">
+                    </div>
+                    <button id="save-avatar-btn" class="btn btn-primary" style="display: none; margin-top: 1rem;">Сохранить аватар</button>
+                </div>
+                
+                <div id="profile-info">
+                    <div class="profile-field">
+                        <label><strong>Имя пользователя:</strong></label>
+                        <div class="profile-field-content">
+                            <span id="username-display"></span>
+                            <button id="edit-username-btn" class="btn-edit">✎</button>
+                        </div>
+                        <div id="username-edit" style="display: none; margin-top: 0.5rem;">
+                            <input type="text" id="username-input" class="form-input">
+                            <div style="margin-top: 0.5rem;">
+                                <button id="save-username-btn" class="btn btn-primary" style="margin-right: 0.5rem;">Сохранить</button>
+                                <button id="cancel-username-btn" class="btn btn-danger">Отмена</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-field">
+                        <label><strong>Email:</strong></label>
+                        <div class="profile-field-content">
+                            <span id="email-display"></span>
+                            <button id="edit-email-btn" class="btn-edit">✎</button>
+                        </div>
+                        <div id="email-edit" style="display: none; margin-top: 0.5rem;">
+                            <input type="email" id="email-input" class="form-input">
+                            <div style="margin-top: 0.5rem;">
+                                <button id="save-email-btn" class="btn btn-primary" style="margin-right: 0.5rem;">Сохранить</button>
+                                <button id="cancel-email-btn" class="btn btn-danger">Отмена</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-field">
+                        <label><strong>Пароль:</strong></label>
+                        <div class="profile-field-content">
+                            <span>••••••••</span>
+                            <button id="edit-password-btn" class="btn-edit">✎</button>
+                        </div>
+                        <div id="password-edit" style="display: none; margin-top: 0.5rem;">
+                            <input type="password" id="old-password-input" class="form-input" placeholder="Текущий пароль" style="margin-bottom: 0.5rem;">
+                            <input type="password" id="new-password-input" class="form-input" placeholder="Новый пароль" style="margin-bottom: 0.5rem;">
+                            <input type="password" id="confirm-password-input" class="form-input" placeholder="Подтвердите новый пароль">
+                            <div style="margin-top: 0.5rem;">
+                                <button id="save-password-btn" class="btn btn-primary" style="margin-right: 0.5rem;">Сохранить</button>
+                                <button id="cancel-password-btn" class="btn btn-danger">Отмена</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-field">
+                        <label><strong>Роль:</strong></label>
+                        <span id="role"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label><strong>Дата регистрации:</strong></label>
+                        <span id="created_at"></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-container" style="margin-top: 2rem;">
+                <h2 class="text-center">Мои заказы</h2>
+                <div id="orders-list">
+                    <!-- Заказы будут загружены через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно деталей заказа -->
+    <div id="order-details-modal" class="modal">
+        <div id="order-details-content" class="modal-content" style="max-width: 800px;">
+            <!-- Контент будет добавлен через JavaScript -->
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/profile.js"></script>
+    <script type="module" src="js/orders.js"></script>
+</body>
+</html>
+

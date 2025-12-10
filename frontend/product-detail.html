@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товар - PCBuild</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="products.html">Товары</a></li>
+                    <li><a href="builds.html">Сборки</a></li>
+                    <li id="auth-menu">
+                        <a href="login.html">Вход</a>
+                    </li>
+                    <li id="user-menu" style="display: none;">
+                        <a href="profile.html">Профиль</a>
+                        <a href="orders.html">Мои заказы</a>
+                        <li><a href="cart.html">Корзина</a></li>
+                        <a href="#" id="logout-btn">Выход</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="product-detail" class="form-container" style="max-width: 800px;">
+                <!-- Информация о товаре будет загружена через JavaScript -->
+            </div>
+            
+            <div id="comments-section" class="form-container" style="max-width: 800px; margin-top: 2rem;">
+                <h2>Отзывы</h2>
+                <div id="comments-list"></div>
+                
+                <div id="comment-form-container" style="display: none;">
+                    <h3>Оставить отзыв</h3>
+                    <form id="comment-form">
+                        <div class="form-group">
+                            <label for="rating">Рейтинг (1-5)</label>
+                            <select id="rating" name="rating" required>
+                                <option value="5">5 - Отлично</option>
+                                <option value="4">4 - Хорошо</option>
+                                <option value="3">3 - Нормально</option>
+                                <option value="2">2 - Плохо</option>
+                                <option value="1">1 - Очень плохо</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="comment-text">Комментарий</label>
+                            <textarea id="comment-text" name="text" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/product-detail.js"></script>
+</body>
+</html>
+

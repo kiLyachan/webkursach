@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Готовые сборки - PCBuild</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        body, html { background-color: #0a0e27 !important; color: #e0e0e0 !important; }
+        main { background-color: transparent !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="products.html">Комплектующие</a></li>
+                    <li><a href="builds.html" class="active">Сборки</a></li>
+                    <li id="auth-menu">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+                    <li id="admin-menu" style="display: none;">
+                        <a href="admin.html">Админ-панель</a>
+                    </li>
+                    <li id="user-menu" class="dropdown" style="display: none;">
+                        <a href="profile.html" class="dropdown-toggle">
+                            <span id="nav-avatar" class="nav-avatar" style="display: none;"></span>
+                            Мой профиль
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="profile.html">Профиль</a></li>
+                            <li><a href="cart.html">Корзина</a></li>
+                            <li><a href="#" id="logout-btn">Выход</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="builds-layout">
+                <!-- Левая панель с кнопками выбора -->
+                <div class="builds-sidebar">
+                    <div class="form-container">
+                        <h2 class="text-center" style="margin-bottom: 1.5rem;">Готовые сборки и умный подбор</h2>
+                        <p class="text-center" style="margin-bottom: 2rem; color: #b0b0b0;">
+                            Выбирайте проверенные конфигурации или воспользуйтесь калькулятором для автоматического подбора комплектующих.
+                        </p>
+                        <div class="builds-nav-buttons">
+                            <button class="builds-nav-btn active" data-section="featured" onclick="switchBuildsSection('featured')">
+                                <span class="nav-btn-icon">💻</span>
+                                <span class="nav-btn-text">Готовые сборки</span>
+                                <span class="nav-btn-desc">Проверенные конфигурации</span>
+                            </button>
+                            <button class="builds-nav-btn" data-section="calculator" onclick="switchBuildsSection('calculator')">
+                                <span class="nav-btn-icon">🧮</span>
+                                <span class="nav-btn-text">Калькулятор</span>
+                                <span class="nav-btn-desc">Расчёт оптимальной стоимости</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель с контентом -->
+                <div class="builds-content">
+                    <!-- Секция готовых сборок -->
+                    <div id="featured-section" class="builds-content-section active">
+                        <div class="form-container">
+                            <div class="section-header">
+                                <div>
+                                    <h2>Готовые сборки</h2>
+                                    <p class="section-subtitle">Подобраны инженерами компании, полностью совместимы и готовы к заказу</p>
+                                </div>
+                                <span class="badge">LIVE</span>
+                            </div>
+                            <div id="featured-builds" class="builds-grid">
+                                <p class="text-center" style="width: 100%;">Загрузка готовых сборок...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Секция калькулятора -->
+                    <div id="calculator-section" class="builds-content-section">
+                        <div class="form-container">
+                            <div class="section-header">
+                                <div>
+                                    <h2>Калькулятор оптимальной стоимости</h2>
+                                    <p class="section-subtitle">Введите бюджет и приоритеты, чтобы получить набор комплектующих с автоматической проверкой совместимости.</p>
+                                </div>
+                            </div>
+                            <form id="optimal-form" class="optimal-form">
+                                <div class="form-group">
+                                    <label for="budget-input">Бюджет, ₽</label>
+                                    <input type="number" id="budget-input" min="20000" step="1000" value="80000" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Приоритетные категории</label>
+                                    <div class="category-chips">
+                                        <label><input type="checkbox" name="categories" value="1" checked> Процессор</label>
+                                        <label><input type="checkbox" name="categories" value="2" checked> Видеокарта</label>
+                                        <label><input type="checkbox" name="categories" value="3" checked> Материнская плата</label>
+                                        <label><input type="checkbox" name="categories" value="4" checked> Оперативная память</label>
+                                        <label><input type="checkbox" name="categories" value="5" checked> Накопитель</label>
+                                        <label><input type="checkbox" name="categories" value="6" checked> Блок питания</label>
+                                        <label><input type="checkbox" name="categories" value="7"> Корпус</label>
+                                        <label><input type="checkbox" name="categories" value="8"> Охлаждение</label>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Рассчитать</button>
+                                    <span id="calculator-status" class="status-text"></span>
+                                </div>
+                            </form>
+                            <div id="optimal-result" class="optimal-result-card">
+                                <p class="text-center">Введите бюджет и нажмите «Рассчитать», чтобы увидеть результат.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Модалка подробностей сборки -->
+    <div id="build-modal" class="modal">
+        <div class="modal-content" id="build-modal-content"></div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/builds.js"></script>
+</body>
+</html>
+

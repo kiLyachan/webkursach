@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Комплектующие - PCBuild</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        /* Принудительная тёмная тема */
+        body, html { background-color: #0a0e27 !important; color: #e0e0e0 !important; }
+        main { background-color: transparent !important; }
+        .product-card { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; color: #e0e0e0 !important; }
+        .product-card-body { background-color: transparent !important; color: #e0e0e0 !important; }
+        .product-card h3 { color: #00d4ff !important; }
+        .product-card p { color: #b0b0b0 !important; }
+        .product-card .price { color: #00ff88 !important; }
+        .form-container { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="products.html" class="active">Комплектующие</a></li>
+                    <li><a href="builds.html">Сборки</a></li>
+                    <li id="auth-menu">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+                    <li id="admin-menu" style="display: none;">
+                        <a href="admin.html">Админ-панель</a>
+                    </li>
+                    <li id="user-menu" class="dropdown" style="display: none;">
+                        <a href="profile.html" class="dropdown-toggle">
+                            <span id="nav-avatar" class="nav-avatar" style="display: none;"></span>
+                            Мой профиль
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="profile.html">Профиль</a></li>
+                            <li><a href="cart.html">Корзина</a></li>
+                            <li><a href="#" id="logout-btn">Выход</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="text-center mt-2">Каталог комплектующих</h1>
+            
+            <div class="form-container" style="max-width: 100%; margin: 2rem 0;">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div class="form-group" style="flex: 1; min-width: 200px;">
+                        <input type="text" id="search-input" placeholder="Поиск комплектующих...">
+                    </div>
+                    <div class="form-group" style="flex: 0 0 200px;">
+                        <select id="category-filter">
+                            <option value="">Все категории</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products-list" class="products-grid">
+                <!-- Товары будут загружены через JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Модальное окно для деталей товара -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div id="product-modal-content">
+                <!-- Содержимое будет загружено через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 PCBuild. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/products.js"></script>
+</body>
+</html>
+

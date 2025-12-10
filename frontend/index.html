@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCBuild - Главная</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <style>
+        /* Принудительная тёмная тема */
+        body, html { background-color: #0a0e27 !important; color: #e0e0e0 !important; }
+        main { background-color: transparent !important; }
+        section.features { background-color: #0f1419 !important; }
+        section.popular-products { background-color: #0a0e27 !important; }
+        .feature-card { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; color: #e0e0e0 !important; }
+        .product-card { background: linear-gradient(135deg, #1e2139 0%, #252849 100%) !important; color: #e0e0e0 !important; }
+        .product-card-body { background-color: transparent !important; color: #e0e0e0 !important; }
+        .product-card h3 { color: #00d4ff !important; }
+        .product-card p { color: #b0b0b0 !important; }
+        .product-card .price { color: #00ff88 !important; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html">PCBuild</a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="products.html">Комплектующие</a></li>
+                    <li><a href="builds.html">Сборки</a></li>
+                    <li id="auth-menu">
+                        <a href="login.html">Вход</a>
+                        <a href="register.html">Регистрация</a>
+                    </li>
+                    <li id="admin-menu" style="display: none;">
+                        <a href="admin.html">Админ-панель</a>
+                    </li>
+                    <li id="user-menu" class="dropdown" style="display: none;">
+                        <a href="profile.html" class="dropdown-toggle">
+                            <span id="nav-avatar" class="nav-avatar" style="display: none;"></span>
+                            Мой профиль
+                            <span class="dropdown-arrow">▼</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="profile.html">Профиль</a></li>
+                            <li><a href="cart.html">Корзина</a></li>
+                            <li><a href="#" id="logout-btn">Выход</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Добро пожаловать в PCBuild!</h1>
+                <p>Профессиональная сборка компьютеров с автоматизированным расчётом оптимальной стоимости комплектующих</p>
+                <a href="products.html" class="btn btn-primary">Каталог комплектующих</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Почему выбирают нас?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Автоматический расчёт</h3>
+                        <p>Система автоматически подберёт оптимальные комплектующие под ваш бюджет</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Проверка совместимости</h3>
+                        <p>Автоматическая проверка совместимости всех компонентов сборки</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Профессиональная сборка</h3>
+                        <p>Опытные специалисты соберут ваш компьютер с гарантией качества</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="popular-products">
+            <div class="container">
+                <h2>Популярные комплектующие</h2>
+                <div id="popular-products-list" class="products-grid">
+                    <!-- Товары будут загружены через JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 PCBuild. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для деталей товара -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div id="product-modal-content">
+                <!-- Содержимое будет загружено через JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/index.js"></script>
+    <script type="module" src="js/products.js"></script>
+</body>
+</html>
+
